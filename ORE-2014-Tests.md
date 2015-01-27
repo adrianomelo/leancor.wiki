@@ -1,11 +1,11 @@
 # Fresh Setup
 
-* Create a directory to put your tests files.
+Create a directory to put your tests files.
 ```
 mkdir ~/leancor-tests
 cd ~/leancor-tests
 ```
-These tests are based on a competition framework provided by Andreas Steigmiller (ORE 2014). Download his project and unzip to the directory framework.
+These tests are based on a competition framework provided by Andreas Steigmiller (ORE 2014). Download his project and unzip to the directory `framework`.
 ```bash
 wget https://github.com/andreas-steigmiller/ore-2014-competition-framework/archive/master.zip
 unzip -x master
