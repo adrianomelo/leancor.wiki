@@ -89,4 +89,15 @@ Now we are ready to ask each reasoner the output of each ontology of the ontolog
 
 The first execution doesn't have the expected output for each ontology, so, we need to provide this results.
 ```
+cp -r data/responses/competition-evaluations/custom-classification/new-expected-results/safe-majority-voting/* data/expectations/
+```
+
+And, finally, run the competition again to obtain the results of the competition.
+```
+./scripts/evaluate-competition.sh data/competitions/custom-classification.dat
+```
+
+Now you can see the results which are in the directory `data/responses/competition-evaluations/custom-classification/evaluation-results/`.
+```
+open data/responses/competition-evaluations/custom-classification/evaluation-results/Correctly-Processed-Count-Highchart.html
 ```
