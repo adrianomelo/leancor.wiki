@@ -12,7 +12,7 @@ unzip -x master
 mv ore-2014-competition-framework-master/ framework
 ```
 
-We use the dataset of the ORE 2014 competitions, which contains more than 15000 ontologies. Download the reasoners and put then into the folder `data/reasoners`. 
+We use the dataset of the ORE 2014 Competition, which contains more than 15000 ontologies and 10 reasoners. Download the reasoners and put them into the folder `data/reasoners`. 
 ```
 wget https://zenodo.org/record/11145/files/ore2014-reasoners.zip
 unzip -x ore2014-reasoners.zip -d framework/
@@ -26,7 +26,7 @@ mkdir framework/ontologies
 mv dataset/ framework/data/ontologies/ore2014
 ```
 
-Download the queries file used by the competition. We'll need a script from this file.
+Download the queries file used by the competition. We'll need a script from this zip file.
 ```
 wget https://zenodo.org/record/11133/files/ore2014-queries.zip
 unzip -x ore2014-queries.zip -d framework/
@@ -63,6 +63,7 @@ leanCoR can be added by cloning its repository to the `data/reasoners/` director
 ```
 cd data/reasoners/
 git clone https://github.com/adrianomelo/leancor.git
+cd ../../
 ```
 
 # Run a new competition file
@@ -82,7 +83,7 @@ And, generate queries for the new competition. The first argument `data/competit
 ./scripts/create-ore2014-selected-queries.sh data/competitions/custom-classification.filelist 1000 classification
 ```
 
-Now we are ready to ask each reasoner the output of each ontology of the ontology. Use the script `./scripts/evaluate-ore2014-competition.sh` and pass as argument the file with the description of the competition.
+Now we are ready to ask each reasoner the output of each ontology of the dataset. Use the script `./scripts/evaluate-ore2014-competition.sh` and pass as argument the file with the description of the competition.
 ```
 ./scripts/evaluate-competition.sh data/competitions/custom-classification.dat
 ```
