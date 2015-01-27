@@ -65,7 +65,7 @@ cd data/reasoners/
 git clone https://github.com/adrianomelo/leancor.git
 ```
 
-# Run a competition file
+# Run a new competition file
 
 First, make sure that all scripts can be executed.
 ```
@@ -100,4 +100,16 @@ And, finally, run the competition again to obtain the results of the competition
 Now you can see the results which are in the directory `data/responses/competition-evaluations/custom-classification/evaluation-results/`.
 ```
 open data/responses/competition-evaluations/custom-classification/evaluation-results/Correctly-Processed-Count-Highchart.html
+```
+
+# Evaluate changes on a reasoner
+
+We can use this framework to test improvements on a reasoner. All you need to do is delete all results of the reasoner,
+```
+rm -r data/responses/competition-evaluations/custom-classification/reasoners-responses/leancor/*
+```
+
+And run the competition again,
+```
+./scripts/evaluate-competition.sh data/competitions/custom-classification.dat
 ```
