@@ -1,35 +1,38 @@
 # Fresh Setup
 
-* Create a directory to put your tests files
+* Create a directory to put your tests files.
 ```
 mkdir ~/leancor-tests
 cd ~/leancor-tests
 ```
-
-* Download ore-2014-competition-framework
-```sh
+These tests are based on a competition framework provided by Andreas Steigmiller (ORE 2014). Download his project and unzip to the directory framework.
+```bash
 wget https://github.com/andreas-steigmiller/ore-2014-competition-framework/archive/master.zip
 unzip -x master
 mv ore-2014-competition-framework-master/ framework
 ```
 
-* Download competition files
+We use the dataset of the ORE 2014 competitions, which contains more than 15000 ontologies. Download the reasoners and put then into the folder `data/reasoners`. 
 ```
 wget https://zenodo.org/record/11145/files/ore2014-reasoners.zip
 unzip -x ore2014-reasoners.zip -d framework/
-wget https://zenodo.org/record/10791/files/ore2014_dataset.zip
-unzip -x ore2014_dataset.zip
-wget https://zenodo.org/record/11133/files/ore2014-queries.zip
-unzip -x ore2014-queries.zip -d framework/
 ```
 
-* Setup ontologies
+Download all ontologies used by the competition (1.7GB file) and put them into `data/ontologies/ore2014` directory.
 ```
+wget https://zenodo.org/record/10791/files/ore2014_dataset.zip
+unzip -x ore2014_dataset.zip
 mkdir framework/ontologies
 mv dataset/ framework/data/ontologies/ore2014
 ```
 
-* Create a competition file. All values must be separated by tabs (i.e., by the character '	').
+Download the queries file used by the competition. We'll need a script from this file.
+```
+wget https://zenodo.org/record/11133/files/ore2014-queries.zip
+unzip -x ore2014-queries.zip -d framework/
+```
+
+Create a competition file. All values must be separated by tabs (i.e., by the character '	'). There are several competition at `data/competitions`, maybe it's better modify one of them to create your competition file. Use the name `custom-classification.dat`.
 ```
 cd framework/
 echo "CompetitionName	OWL Custom Classification
@@ -45,7 +48,7 @@ ProcessingTimeout	150000
 " > data/competitions/custom-classification.dat
 ```
 
-* Add a file with a list of ontologies
+Once we are using the dataset from the competition, we need to filter which ontologies will be present on our test. create a file with the selected ontologies and update the field `QuerySortingFilePathString` of the `.dat` competition file.
 ```
 echo "spto.solanaceae-phenotype-ontology.3.owl.xml_functional.owl
 2958d6b1-c072-4abe-a1ff-fc5d3a69bcdc_pathway.owl2_functional.owl
@@ -64,13 +67,12 @@ git clone https://github.com/adrianomelo/leancor.git
 
 # Run a competition file
 
-* Create queries for the competition file list
-
 First, make sure that all scripts can be executed.
 ```
 chmod +x scripts/*
 ```
-Once you are using a new competition file, delete all previous queries from other competitions.
+
+Once we are using a new competition file, delete all previous queries from other competitions.
 ```
 rm -r data/queries/*
 ```
@@ -83,7 +85,7 @@ And, generate queries for the new competition. The first argument `data/competit
 Now we are ready to ask each reasoner the output of each ontology of the ontology. Use the script `./scripts/evaluate-ore2014-competition.sh` and pass as argument the file with the description of the competition.
 ```
 ./scripts/evaluate-competition.sh data/competitions/custom-classification.dat
-``
+```
 
 The first execution doesn't have the expected output for each ontology, so, we need to provide this results.
 ```
