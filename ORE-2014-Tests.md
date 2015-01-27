@@ -1,3 +1,5 @@
+# Fresh Setup
+
 * Create a directory to put your tests files
 ```
 mkdir ~/leancor-tests
