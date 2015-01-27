@@ -37,12 +37,14 @@ StartingDateTime	2014-07-18T10:35:00.000+02:00
 EndingDateTime	2014-07-18T17:35:00.000+02:00
 AllowProcessingOnlyBetweenDateTimeInterval	TRUE
 ExecutionTimeout	180000
-ProcessingTimeout	150000" > data/competitions/custom-classification.dat
+ProcessingTimeout	150000
+" > data/competitions/custom-classification.dat
 ```
 
 * Add a file with a list of ontologies
 ```
 echo "spto.solanaceae-phenotype-ontology.3.owl.xml_functional.owl
 2958d6b1-c072-4abe-a1ff-fc5d3a69bcdc_pathway.owl2_functional.owl
-approximated_kb-owl-syntax-unraveled-depth-4-km-relevant-cardinalities-constant-classes-value-classes.ofn_functional.owl" > data/competitions/custom-classification.filelist
+approximated_kb-owl-syntax-unraveled-depth-4-km-relevant-cardinalities-constant-classes-value-classes.ofn_functional.owl
+" > data/competitions/custom-classification.filelist
 ```
